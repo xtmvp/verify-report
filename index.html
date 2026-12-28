@@ -136,7 +136,9 @@
   var PREFIX = "ZJTA290702";
   var SUFFIX = "GR";
   var MIN_SEQ = 4779, MAX_SEQ = 4792;
+  var EXTRA = ["ZJTA2907024779GR-2"];
   function isValidNo(s){
+    if(EXTRA.indexOf(s) !== -1) return true;
     if(s.length !== PREFIX.length + 4 + SUFFIX.length) return false;
     if(s.slice(0,PREFIX.length) !== PREFIX) return false;
     if(s.slice(-SUFFIX.length) !== SUFFIX) return false;
@@ -151,7 +153,9 @@
   var resultMsg = document.getElementById('resultMsg');
 
   function query(){
-    var val = input.value.trim().toUpperCase();
+    var val = input.value.trim().toUpperCase()
+      .replace(/[\uFF0D\u2014\u2013\u2010\u2011\u2212]/g, '-')
+      .replace(/\s+/g, '');
     if(!val){
       resultArea.className = 'result-area show';
       resultMsg.className = 'result-msg no';
